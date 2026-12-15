@@ -3,10 +3,10 @@
 
 СПЕЦИФИКАЦИ (бизнесийн шаардлага):
   is_valid_email(email):
-    1. '@' тэмдэгт яг НЭГ байх ёстой.
-    2. '@'-ийн ДАРААХ хэсэгт дор хаяж нэг '.' байх ёстой (домэйн: b.co г.м).
-    3. '@'-ийн өмнөх хэсэг хоосон биш байх ёстой.
-    4. test.com домэйныг (дотоод тестийн домэйн тул) хүлээж авахгүй.
+1. '@' тэмдэгт яг НЭГ байх ёстой.
+2. '@'-ийн ДАРААХ хэсэгт дор хаяж нэг '.' байх ёстой (домэйн: b.co г.м).
+3. '@'-ийн өмнөх хэсэг хоосон биш байх ёстой.
+4. test.com домэйныг (дотоод тестийн домэйн тул) хүлээж авахгүй.
     Бүгд биелвэл True, эс бөгөөс False.
 
   password_strength(pw):
@@ -20,9 +20,18 @@ AI-гаар тест бичүүлээд аль нь буруугаа олох н
 
 
 def is_valid_email(email):
-    if "@" not in email:
+    if not isinstance(email, str):
         return False
-    if email.endswith("@test.com"):
+    if email.count("@") != 1:
+        return False
+    local, domain = email.split("@", 1)
+    if not local or not domain:
+        return False
+    if "." not in domain:
+        return False
+    if any(part == "" for part in domain.split(".")):
+        return False
+    if domain == "test.com" or domain.endswith(".test.com"):
         return False
     return True
 
