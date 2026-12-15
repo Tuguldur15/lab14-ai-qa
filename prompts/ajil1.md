@@ -1,33 +1,32 @@
-# Ажил 1 — Шаардлагаас тест кейс гаргуулах
-- AI туслах: Gemini (загвар: одоогийн сесс, огноо: 2026-12-15)
-- Зорилго: R1-R5 нэвтрэлтийн шаардлагаас functional, negative, boundary, security тест кейс гаргуулах, таамаглалыг "ТОДРУУЛАХ АСУУЛТ" болгох.
+# Ajil 1 - Requirements to Test Cases
+- AI assistant: Gemini (session 2026-12-15)
+- Goal: Generate functional, negative, boundary, and security test cases from R1-R5, isolating assumptions under "TODRUULAKH ASUULT".
 
-## Ашигласан Prompt
-Дараах нэвтрэлтийн шаардлагуудын дагуу functional, negative, boundary, security тест кейсүүд гарга.
-Шаардлагад шууд заагдаагүй аливаа таамаглалыг тест кейс болгохгүйгээр "ТОДРУУЛАХ АСУУЛТ" хэсэгт тусад нь жагсаа. Кейс бүрийг R1-R5-ын аль нэгтэй холбо.
+## Prompt
+Generate functional, negative, boundary, and security test cases based on login requirements R1-R5.
+Map every test case to one of R1-R5. Any assumption not explicitly stated in R1-R5 must not be a test case; put assumptions under a separate "TODRUULAKH ASUULT" section.
 
-R1. Хэрэглэгч бүртгэлтэй и-мэйлээ оруулна.
-R2. Зөв нууц үг оруулбал Dashboard руу нэвтэрнэ.
-R3. Буруу нууц үг 3 удаа оруулбал данс түр түгжигдэнэ.
-R4. Нууц үг харах/нуух toggle байна.
-R5. Хоосон и-мэйл оруулбал validation алдаа харуулна.
+R1. User enters registered email.
+R2. Correct password logs in to Dashboard.
+R3. 3 wrong passwords temporarily lock the account.
+R4. Password show/hide toggle exists.
+R5. Empty email shows validation error.
 
-## AI-ийн түүхий хариулт (жишээ / өөрийн авсан хариултаар шинэчилнэ)
-### Тест кейсүүд
-- TC01 (R1): Бүртгэлтэй зөв и-мэйл оруулахад хүлээн авна.
-- TC02 (R1): Бүртгэлгүй и-мэйл оруулахад алдааны мессеж харуулна.
-- TC03 (R1): И-мэйл формат буруу (жишээ нь `@` тэмдэггүй) үед validation алдаа өгнө.
-- TC04 (R2): Бүртгэлтэй и-мэйл болон зөв нууц үгээр нэвтрэхэд Dashboard руу шилжинэ.
-- TC05 (R2): Бүртгэлтэй и-мэйл, буруу нууц үгээр нэвтрэхэд нэвтрэхгүй, алдаа заана.
-- TC06 (R3): 1 дэх ба 2 дахь буруу нууц үгийн оролдлогод данс түгжигдэхгүй.
-- TC07 (R3): 3 дахь буруу нууц үгийн оролдлогын дараа данс түр түгжигдэнэ.
-- TC08 (R4): Нууц үг харах toggle дарахад нууц үгийн тэмдэгтүүд ил харагдана.
-- TC09 (R4): Toggle-ийг дахин дарахад нууц үг буцаад нуугдана.
-- TC10 (R5): И-мэйл талбарыг хоосон орхиод илгээхэд validation алдаа харуулна.
-- TC11 (R5): Зөвхөн хоосон зай (space) оруулахад хоосон и-мэйл шиг үзэж validation алдаа өгнө.
-- TC12 (R1/R2): SQL injection эсвэл script тэмдэгт и-мэйл/нууц үгийн талбарт оруулахад аюулгүй боловсруулж нэвтрүүлэхгүй.
+## Raw AI Output
+1. TC01 (R1): Enter registered valid email -> accepted without error.
+2. TC02 (R1): Enter unregistered email -> error shown.
+3. TC03 (R1): Enter invalid email format (missing @) -> validation error shown.
+4. TC04 (R2): Registered email + valid password -> navigates to Dashboard.
+5. TC05 (R2): Registered email + wrong password -> login denied, error shown.
+6. TC06 (R3): 1st and 2nd wrong password attempts -> account not yet locked.
+7. TC07 (R3): 3rd wrong password attempt -> account temporarily locked.
+8. TC08 (R4): Click show/hide password toggle -> password becomes visible.
+9. TC09 (R4): Click toggle again -> password is masked again.
+10. TC10 (R5): Submit empty email -> validation error shown.
+11. TC11 (R5): Submit whitespace-only email -> treated as empty, validation error shown.
+12. TC12 (R1/R2): Enter SQLi/XSS payload in email/password -> safely handled, no unauthorized login.
 
-### ТОДРУУЛАХ АСУУЛТ
-- Түр түгжигдэх хугацаа хэдэн минут/секунд байх вэ? (R3)
-- Түгжигдсэний дараа зөв нууц үг оруулбал яах вэ (хугацаа дуустал хүлээх үү, эсвэл нэвтрэх үү)? (R3)
-- Буруу оролдлогын тоо амжилттай нэвтэрсэн эсвэл и-мэйл солигдсон үед reset хийгдэх үү? (R1, R3)
+## TODRUULAKH ASUULT
+- How long does the temporary lock last in R3?
+- After temporary lock in R3, what happens if the user enters the correct password?
+- Does failed attempt counter reset on successful login or changing email?
