@@ -1,0 +1,7 @@
+name,email,age,country,role
+Bat-Erdene Dorj,baterdene.dorj01@example.org,28,Mongolia,QA Engineer
+,saruul.tsegmid02@example.org,34,Mongolia,Product Manager
+Temuulen Ganbaatar,invalid-email-format,24,Mongolia,Frontend Developer
+Nomin-Erdene Bold,baterdene.dorj01@example.org,29,Mongolia,Backend Developer
+Oyunaa Sukhbaatar,oyunaa.sukhbaatar05@example.org,150,Mongolia,Engineering Manager
+Munkhjin Bayar,munkhjin.bayar06@example.org,-3,,Junior Tester
