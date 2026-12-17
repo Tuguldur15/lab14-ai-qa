@@ -3,10 +3,10 @@
 - **Овог, нэр:** Т.Төгөлдөр
 - **Оюутны код:** b242270050
 - **Орчны хувилбарууд:**
-  - `python3 --version`: Python 3.9.6
-  - `pytest --version`: pytest 8.4.2
-  - `node -v`: v22.x (одоогийн орчны хувилбараар)
-  - `npx playwright --version`: Version 1.x (одоогийн орчны хувилбараар)
+  - `python3 --version`: `Python 3.9.6`
+  - `pytest --version`: `pytest 8.4.2`
+  - `node -v`: `v25.8.1`
+  - `npx playwright --version`: `Version 1.62.1`
 
 ---
 
