@@ -22,7 +22,7 @@ ALLOWED_JOB_TITLES = {
 ALLOWED_EDUCATION = {"Бакалавр", "Магистр", "Доктор"}
 
 STAFF_ID_RE = re.compile(r"^S\d{5}$")
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_RE = re.compile(r"^[^@\s]+@(?:[^@\s.]+\.)+[^@\s.]+$")
 PHONE_RE = re.compile(r"^\d{4}$")
 ROOM_RE = re.compile(r"^\d{3}[а-яөүё]?$")
 CYRILLIC_NAME_RE = re.compile(r"^[А-ЯӨҮЁа-яөүё-]+$")
@@ -102,8 +102,8 @@ def check_completeness(rows):
                 found.append((n, f"C1 заавал талбар {col} дутуу/орлуулагч утгатай"))
         for col in optional_fields:
             val = r.get(col)
-            if val is not None and val.strip() != "" and is_placeholder(val):
-                found.append((n, f"C2 нэмэлт талбар {col} орлуулагч утгатай ('{val.strip()}')"))
+            if val is not None and val != "" and is_placeholder(val):
+                found.append((n, f"C2 нэмэлт талбар {col} орлуулагч утгатай ('{val}')"))
 
     return found
 
@@ -161,7 +161,7 @@ def check_consistency(rows):
         if not is_placeholder(title) and title not in ALLOWED_JOB_TITLES:
             found.append((n, f"K3 job_title жагсаалтаас гадуур ('{title}')"))
 
-        edu = (r.get("education") or "").strip()
+        edu = r.get("education") or ""
         if not is_placeholder(edu) and edu not in ALLOWED_EDUCATION:
             found.append((n, f"K4 education жагсаалтаас гадуур ('{edu}')"))
 

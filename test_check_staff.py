@@ -113,3 +113,15 @@ def test_timeliness_boundary_2024_09_01_not_stale():
 def test_k_anonymity_unique_tuple():
     rows = rows_of(row(), row(staff_id="S10002", job_title="Профессор", education="Доктор"))
     assert k_anonymity(rows) == [2, 3]
+
+
+def test_whitespace_only_room_is_incomplete():
+    assert [n for n, _ in check_completeness(rows_of(row(room=" ")))] == [2]
+
+
+def test_email_trailing_dot_is_invalid():
+    assert [n for n, _ in check_validity(rows_of(row(email="a.b@example.edu.")))] == [2]
+
+
+def test_education_trailing_space_is_inconsistent():
+    assert [n for n, _ in check_consistency(rows_of(row(education="Магистр ")))] == [2]
